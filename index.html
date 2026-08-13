@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ultra Wheel</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen">
+        <div class="loader-content">
+            <div class="loader-wheel">
+                <div class="loader-inner"></div>
+            </div>
+
+            <h1>ULTRA WHEEL</h1>
+            <p id="loadingText">Initializing...</p>
+
+            <div class="loading-bar">
+                <div id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- APP -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">🎡</div>
+
+                <div>
+                    <h1>Ultra Wheel</h1>
+                    <span>Ultimate Randomizer</span>
+                </div>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-btn" id="themeBtn" title="Change theme">
+                    🌙
+                </button>
+
+                <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">
+                    ⛶
+                </button>
+
+                <button class="icon-btn" id="settingsBtn">
+                    ⚙️
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN -->
+        <main class="main-layout">
+
+
+            <!-- LEFT PANEL -->
+            <aside class="sidebar">
+
+                <section class="panel">
+
+                    <div class="panel-title">
+                        <h2>Wheel Entries</h2>
+
+                        <span id="entryCount">
+                            0
+                        </span>
+                    </div>
+
+
+                    <div class="add-entry">
+
+                        <input
+                            type="text"
+                            id="entryInput"
+                            placeholder="Enter an option..."
+                            maxlength="60"
+                        >
+
+                        <button id="addEntryBtn">
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <div id="entriesList" class="entries-list">
+                    </div>
+
+
+                    <div class="entry-actions">
+
+                        <button id="shuffleBtn" class="secondary-btn">
+                            🔀 Shuffle
+                        </button>
+
+                        <button id="clearBtn" class="danger-btn">
+                            🗑 Clear
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CUSTOMIZATION -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        <h2>Customization</h2>
+                    </div>
+
+
+                    <label>
+                        Wheel Style
+                    </label>
+
+                    <select id="wheelStyle">
+
+                        <option value="classic">
+                            Classic
+                        </option>
+
+                        <option value="neon">
+                            Neon
+                        </option>
+
+                        <option value="glass">
+                            Glass
+                        </option>
+
+                        <option value="gradient">
+                            Gradient
+                        </option>
+
+                    </select>
+
+
+                    <label>
+                        Spin Duration
+                    </label>
+
+                    <input
+                        type="range"
+                        id="spinDuration"
+                        min="2"
+                        max="15"
+                        step="0.5"
+                        value="6"
+                    >
+
+                    <div class="range-value">
+                        <span id="durationValue">6</span>s
+                    </div>
+
+
+                    <label>
+                        Wheel Size
+                    </label>
+
+                    <input
+                        type="range"
+                        id="wheelSize"
+                        min="400"
+                        max="800"
+                        value="600"
+                    >
+
+
+                    <label class="toggle-row">
+
+                        <span>
+                            Confetti
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="confettiToggle"
+                            checked
+                        >
+
+                    </label>
+
+
+                    <label class="toggle-row">
+
+                        <span>
+                            Tick Sound
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="soundToggle"
+                            checked
+                        >
+
+                    </label>
+
+
+                    <label class="toggle-row">
+
+                        <span>
+                            Winner Popup
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="popupToggle"
+                            checked
+                        >
+
+                    </label>
+
+
+                    <label class="toggle-row">
+
+                        <span>
+                            Remove Winner
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="removeWinnerToggle"
+                        >
+
+                    </label>
+
+                </section>
+
+
+                <!-- PRESETS -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        <h2>Presets</h2>
+                    </div>
+
+                    <div class="preset-buttons">
+
+                        <button data-preset="yesno">
+                            Yes / No
+                        </button>
+
+                        <button data-preset="numbers">
+                            Numbers
+                        </button>
+
+                        <button data-preset="colors">
+                            Colors
+                        </button>
+
+                        <button data-preset="games">
+                            Games
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+
+            <!-- CENTER -->
+            <section class="wheel-section">
+
+                <div class="wheel-wrapper">
+
+                    <!-- POINTER -->
+                    <div class="pointer">
+                        <div class="pointer-tip"></div>
+                    </div>
+
+
+                    <!-- WHEEL -->
+                    <canvas
+                        id="wheelCanvas"
+                        width="600"
+                        height="600"
+                    ></canvas>
+
+
+                    <!-- CENTER BUTTON -->
+                    <button id="spinBtn" class="spin-button">
+
+                        <span>SPIN</span>
+
+                        <small>
+                            SPACE
+                        </small>
+
+                    </button>
+
+                </div>
+
+
+                <div class="spin-info">
+
+                    <div class="stat">
+                        <span>Spins</span>
+                        <strong id="spinCount">0</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Last Winner</span>
+                        <strong id="lastWinner">—</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Entries</span>
+                        <strong id="statEntries">0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT PANEL -->
+            <aside class="right-sidebar">
+
+                <!-- HISTORY -->
+                <section class="panel history-panel">
+
+                    <div class="panel-title">
+
+                        <h2>Spin History</h2>
+
+                        <button
+                            id="clearHistoryBtn"
+                            class="tiny-btn"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="historyList"
+                        class="history-list"
+                    >
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        <h2>Statistics</h2>
+                    </div>
+
+                    <div class="stat-box">
+
+                        <span>Total Spins</span>
+
+                        <strong id="totalSpins">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <span>Most Selected</span>
+
+                        <strong id="mostSelected">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <span>Unique Winners</span>
+
+                        <strong id="uniqueWinners">
+                            0
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DATA -->
+                <section class="panel">
+
+                    <div class="panel-title">
+                        <h2>Wheel Data</h2>
+                    </div>
+
+                    <button id="saveBtn" class="full-btn">
+                        💾 Save Preset
+                    </button>
+
+                    <button id="exportBtn" class="full-btn">
+                        📤 Export
+                    </button>
+
+                    <button id="importBtn" class="full-btn">
+                        📥 Import
+                    </button>
+
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json"
+                        hidden
+                    >
+
+                </section>
+
+            </aside>
+
+        </main>
+
+    </div>
+
+
+    <!-- WINNER MODAL -->
+    <div
+        id="winnerModal"
+        class="modal hidden"
+    >
+
+        <div class="winner-card">
+
+            <div class="winner-glow"></div>
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <span>
+                WINNER
+            </span>
+
+            <h1 id="winnerText">
+                —
+            </h1>
+
+            <div class="winner-buttons">
+
+                <button
+                    id="closeWinnerBtn"
+                    class="primary-btn"
+                >
+                    Awesome!
+                </button>
+
+                <button
+                    id="spinAgainBtn"
+                    class="secondary-btn"
+                >
+                    Spin Again
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SETTINGS MODAL -->
+    <div
+        id="settingsModal"
+        class="modal hidden"
+    >
+
+        <div class="settings-card">
+
+            <div class="modal-header">
+
+                <h2>⚙️ Settings</h2>
+
+                <button id="closeSettings">
+                    ×
+                </button>
+
+            </div>
+
+
+            <label>
+                Background
+            </label>
+
+            <select id="backgroundStyle">
+
+                <option value="animated">
+                    Animated
+                </option>
+
+                <option value="gradient">
+                    Gradient
+                </option>
+
+                <option value="plain">
+                    Plain
+                </option>
+
+            </select>
+
+
+            <label>
+                Glow Intensity
+            </label>
+
+            <input
+                type="range"
+                id="glowIntensity"
+                min="0"
+                max="100"
+                value="70"
+            >
+
+
+            <label>
+                Pointer Style
+            </label>
+
+            <select id="pointerStyle">
+
+                <option value="classic">
+                    Classic
+                </option>
+
+                <option value="triangle">
+                    Triangle
+                </option>
+
+                <option value="arrow">
+                    Arrow
+                </option>
+
+            </select>
+
+
+            <button
+                id="resetSettings"
+                class="danger-btn full-btn"
+            >
+                Reset Everything
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div
+        id="toast"
+        class="toast"
+    >
+        Ready!
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
